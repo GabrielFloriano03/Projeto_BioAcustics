@@ -1,0 +1,12 @@
+# Normaliza finais de linha
+* text=auto
+
+# Scripts shell precisam de LF, senao falham com "bad interpreter"
+*.sh text eol=lf
+
+# Binarios
+*.pdf binary
+*.wav binary
+*.npz binary
+*.tflite binary
+*.pth binary

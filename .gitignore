@@ -1,0 +1,38 @@
+# --- Dados (licença própria CC BY-SA 4.0, ~254 MB — baixar do Zenodo) ---
+Dados/
+*.wav
+*.npz
+
+# --- Saídas do pipeline do framework oficial ---
+output/
+01_intermediate/
+02_features/
+03_models/
+04_reports/
+05_generated_embedded_code/
+*.tflite
+*.pth
+*.keras
+
+# --- Framework oficial (clonar separado, não versionar aqui) ---
+BioDCASE-Tiny-2026/
+
+# --- Relatórios técnicos de terceiros ---
+# Documentos com direitos dos respectivos autores. Baixáveis publicamente
+# do site oficial — ver Referencias/README.md
+Referencias/*.pdf
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Sistema / editores ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*
