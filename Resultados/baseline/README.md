@@ -14,6 +14,8 @@ original exceto `root_path` e `skip_deployment_flag`.
 | Acurácia top-1 (quantizado int8) | 0,5628 | **0,5756** | +1,28 pp |
 | ROC AUC (quantizado) | 0,8923 | **0,8941** | +0,0018 |
 | Tamanho quantizado (`.tflite`) | 111.408 B | **110.968 B** | −440 B (−0,4%) |
+| **MACs** | **23.326.923** | **23.326.923** | **exato** |
+| Parâmetros | — | 97.163 | — |
 | Tempo de inferência no ESP32-S3 | 1.890,13 ms | n/d | sem placa |
 | Pico de RAM no ESP32-S3 | 202.540 B | n/d | sem placa |
 
@@ -68,12 +70,40 @@ Dois pontos que isso levanta:
    têm espaço — embora Guimarães & Falk relatem que augmentação pesada não
    ajudou no caso deles.
 
-## Pendência
+## MACs: confirmação exata
 
-**MACs não foram medidos.** O pipeline não os imprime, apesar de constarem na
-tabela oficial (23.326.923). Precisamos calcular por conta própria, com
-`torchinfo` ou contagem manual, porque MACs é o nosso eixo de custo computacional
-no lugar dos milissegundos (ver `07_Avaliacao.md`).
+O pipeline não imprime MACs, mas o `ModelBase` tem `count_operations()`, que usa
+`torchinfo`. Calculados com `scripts/contar_macs.py`:
+
+```
+parametros     : 97,163
+MACs           : 23,326,923
+tamanho float32: 388,652 bytes
+```
+
+**23.326.923 MACs — idêntico ao número oficial, dígito por dígito.** Sendo uma
+métrica determinística, essa igualdade é a confirmação mais forte de que
+replicamos a arquitetura exata, mais convincente que a acurácia.
+
+Os 97.163 parâmetros também batem com os "97k" que Guimarães & Falk reportam na
+linha 0 da ablação deles — ou seja, partimos do mesmo baseline que eles.
+
+### Arquitetura do baseline
+
+```
+Conv2d(1→32, k3) → ReLU → MaxPool2
+Conv2d(32→64, k3) → ReLU → MaxPool4
+Conv2d(64→128, k3) → ReLU
+AdaptiveAvgPool2d(1,1)
+Flatten → Dropout(0,05) → Linear(128→32) → ReLU → Linear(32→11)
+```
+
+Distribuição dos parâmetros: a terceira convolução sozinha tem 73.856 (76% do
+total) e a segunda 18.496 (19%). O classificador inteiro tem 4.491 (4,6%).
+Ou seja, **o peso está nas convoluções, não na cabeça densa** — o que contraria
+a suposição que havíamos feito em `03_Baseline.md` ao comparar os tamanhos de
+393 KB e 111 KB. Aquela diferença era float32 contra int8 quantizado, não
+camadas distintas.
 
 ## Arquivos
 
