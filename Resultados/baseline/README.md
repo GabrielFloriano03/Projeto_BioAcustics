@@ -114,10 +114,52 @@ camadas distintas.
 | `config_usado.yaml` | config exato desta execução |
 | `label_dict.yaml` | mapeamento classe → índice |
 
+---
+
+# Três execuções: média, desvio e o limiar de ruído
+
+| Run | Acc float | AUC float | Acc int8 | AUC int8 |
+|---|---|---|---|---|
+| 1 | 0,5792 | 0,8943 | 0,5756 | 0,8941 |
+| 2 | 0,5865 | 0,8962 | 0,5756 | 0,8960 |
+| 3 | 0,5683 | 0,8892 | 0,5592 | 0,8887 |
+
+| Métrica | Média | Desvio | Mín | Máx | Oficial | Distância |
+|---|---|---|---|---|---|---|
+| Acurácia float | 0,5780 | 0,0092 | 0,5683 | 0,5865 | 0,5647 | −1,45 desvios |
+| ROC AUC float | 0,8932 | 0,0036 | 0,8892 | 0,8962 | 0,8921 | −0,31 desvios |
+| Acurácia int8 | 0,5701 | 0,0095 | 0,5592 | 0,5756 | 0,5628 | −0,77 desvios |
+| ROC AUC int8 | 0,8929 | 0,0038 | 0,8887 | 0,8960 | 0,8923 | −0,17 desvios |
+
+Os quatro valores oficiais caem dentro de 1,5 desvio da nossa média, três deles
+dentro de 0,8. **A reprodução está confirmada estatisticamente**, não apenas por
+proximidade de um número.
+
+Tamanhos idênticos nas três execuções — 393.237 B e 110.968 B — como esperado de
+métricas determinísticas.
+
+## O limiar de ruído (resultado metodológico)
+
+| | |
+|---|---|
+| Desvio da acurácia entre execuções | **0,92 pp** |
+| Amplitude observada em 3 execuções | 1,82 pp |
+| Diferença mínima para 2 desvios | **1,83 pp** |
+
+**Consequência direta para o resto do projeto: uma melhoria abaixo de ~1,8 ponto
+percentual não é distinguível de ruído com uma única execução.** Essa é a régua
+contra a qual todos os nossos experimentos devem ser lidos, e ela precisa
+aparecer na apresentação — é o que separa resultado de flutuação.
+
+Nota tranquilizadora: os ganhos que Guimarães & Falk reportam por componente
+(+3,5 destilação, +5,2 PCEN, +4,6 embedding hint, +3,2 arquitetura, +3,8 dados
+externos) estão todos acima desse limiar. Se os efeitos existirem no nosso
+setup, conseguiremos medi-los.
+
 ## Próximo
 
-Rodar mais 2 vezes para reportar média e desvio (sem seed fixa, uma execução só
-não basta).
+Implementar o frontend PCEN e a arquitetura Lite-Perch (`05_Replicacao.md`),
+priorizando a tabela S — PCEN e arquitetura sem professor.
 
 ---
 
