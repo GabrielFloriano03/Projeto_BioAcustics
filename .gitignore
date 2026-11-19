@@ -36,3 +36,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 ~$*
+
+# --- Resultados gerados (figuras e logs podem ser regerados) ---
+Resultados/**/*.png

@@ -5,16 +5,41 @@
 Ter o framework oficial `BioDCASE-Tiny-2026` rodando localmente, ao ponto de
 conseguir executar o pipeline sem erro de dependência.
 
-## Decisão inicial: WSL ou Windows nativo?
+## Decisão: WSL é obrigatório para parte do pipeline
 
-O README oficial recomenda **WSL** (Windows Subsystem for Linux). Os motivos:
-o toolchain embarcado usa Docker com ESP-IDF, e os comandos de dispositivo serial
-no `config.yaml` assumem caminhos Linux (`/dev/ttyUSB0`).
+> Esta seção foi corrigida após tentativa real de instalação. A avaliação
+> inicial — de que WSL só importava para a porta serial — estava **errada**.
 
-Como não vamos usar a placa física no início (ver `00_Visao_Geral.md`), é possível
-rodar a parte de treino e avaliação em **Windows nativo**, desativando o deploy.
-Recomendação: começar em Windows nativo com deploy desativado; migrar para WSL
-só se/quando a placa entrar no projeto.
+O README oficial recomenda WSL. O motivo real é mais forte que o da porta serial:
+
+**O pacote `litert-torch`, que converte o modelo PyTorch para `.tflite`, não é
+instalável no Windows.** Sua dependência `litert-converter` publica wheels
+apenas para **Linux (manylinux x86_64) e macOS ARM64** — nenhuma para Windows,
+em nenhuma versão de Python. O mesmo vale para `ai-edge-tensorflow` e
+`ai-edge-quantizer-nightly`, que não têm distribuição para a plataforma.
+
+Não é limitação do Python 3.13: existe wheel `cp313` para Linux. É limitação de
+sistema operacional, do ferramental ai-edge/LiteRT do Google.
+
+Consequência prática, para dividir o trabalho:
+
+| Etapa | Windows nativo | WSL / Linux |
+|---|---|---|
+| Pré-processamento e extração de features | sim | sim |
+| Inspeção e visualização dos dados | sim | sim |
+| Treinar os modelos (PyTorch) | sim | sim |
+| Avaliar acurácia e ROC AUC | sim | sim |
+| **Quantização e exportação para `.tflite`** | **não** | sim |
+| **Tamanho do modelo em bytes** | **não** | sim |
+| Geração e compilação do código embarcado | não | sim |
+
+Como o tamanho do `.tflite` é uma das métricas oficiais que decidimos medir — e é
+o critério principal de acerto da replicação (ver `05_Replicacao.md`) —
+**precisamos de WSL em algum momento.**
+
+**Plano adotado:** começar em Windows nativo, que já cobre dados, treino e
+avaliação, e montar o ambiente WSL antes da etapa de exportação. As duas
+instalações podem apontar para o mesmo dataset.
 
 ## Pré-requisitos
 
@@ -55,14 +80,29 @@ source .venv/bin/activate
 ### 3. Instalar as dependências
 
 Vamos usar o **framework PyTorch**, porque é nele que os números oficiais do
-baseline foram reportados:
+baseline foram reportados.
+
+**Não use o `requirements_pytorch.txt` oficial: ele está quebrado.** Use o nosso:
 
 ```bash
-pip install -r requirements_pytorch.txt
+pip install -r ../Projeto_BioAcustics/requirements_pytorch_corrigido.txt
 ```
 
-Pacotes principais: `torch`, `litert-torch`, `ai-edge-quantizer-nightly`,
-`librosa`, `numba`, `soundfile`, `PyQt6`, `docker`, `jinja2`.
+Duas correções, documentadas no cabeçalho do arquivo:
+
+1. **`sklearn` → `scikit-learn`.** O requirements oficial lista `sklearn`, que é
+   o pacote-stub depreciado do PyPI. Ele falha ao construir e **aborta toda a
+   resolução do pip, sem instalar nada** — e o pip ainda retorna exit code 0, o
+   que faz o erro passar despercebido.
+2. **`+ sounddevice`.** O `datamodule.py` importa `sounddevice` em
+   `play_sound_by_single_sid()`, mas o pacote não consta no requirements oficial.
+
+No Windows, instale **sem** `litert-torch` e `ai-edge-quantizer-nightly`, que não
+têm distribuição para a plataforma (ver seção acima):
+
+```bash
+pip install docker flatbuffers jinja2 librosa matplotlib numpy numba pyyaml             PyQt6 scipy scikit-learn soundfile sounddevice torch torchinfo             tqdm torchsummary
+```
 
 ### 4. Ajustar o `config.yaml` para rodar sem placa
 
@@ -84,10 +124,8 @@ NVIDIA. Só seria necessário trocar para `use_cpu: True` em máquina sem CUDA.
 
 ## Riscos e observações
 
-- **`litert-torch` e `ai-edge-quantizer-nightly` são os pontos frágeis.** São os
-  pacotes que amarram a versão do Python ao intervalo 3.11–3.13. Se a instalação
-  falhar, testar outra versão de Python dentro desse intervalo antes de qualquer
-  outra coisa.
+- **`litert-torch` e `ai-edge-quantizer-nightly` não instalam no Windows.**
+  Confirmado: não é versão de Python, é sistema operacional. Ver a primeira seção.
 - **`PyQt6`** só é usado para a visualização interativa do `datamodule.py`. Se
   der problema de instalação, não bloqueia o treino.
 - **Capacidade de hardware não é gargalo.** Ver a seção abaixo.

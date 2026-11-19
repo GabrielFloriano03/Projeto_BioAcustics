@@ -1,0 +1,33 @@
+# Requirements do framework oficial BioDCASE-Tiny-2026 (pipeline PyTorch),
+# com duas correcoes necessarias para instalar.
+#
+# 1. 'sklearn' -> 'scikit-learn'
+#    O requirements_pytorch.txt oficial lista 'sklearn', que e o pacote-stub
+#    depreciado no PyPI. Ele falha ao construir e aborta toda a resolucao do
+#    pip, sem instalar nada (e o pip ainda retorna exit code 0).
+#
+# 2. '+ sounddevice'
+#    datamodule.py importa sounddevice em play_sound_by_single_sid(), mas o
+#    pacote nao consta no requirements oficial.
+#
+# Python exigido: >=3.11 e <=3.13 (limite do litert-torch).
+
+docker
+flatbuffers
+jinja2
+librosa
+litert-torch
+matplotlib
+numpy
+numba
+pyyaml
+PyQt6
+scipy
+scikit-learn
+soundfile
+sounddevice
+torch
+torchinfo
+tqdm
+torchsummary
+ai-edge-quantizer-nightly

@@ -17,7 +17,7 @@ DOI: 10.5281/zenodo.19453065 — https://zenodo.org/records/19453065
 | Propriedade | Valor |
 |---|---|
 | Tamanho do download | ~254 MB |
-| Gravações | 2.750 |
+| Gravações | 2.749 (verificado — ver 2c) |
 | Duração por clipe | 3,0 s |
 | Duração total | ~2,29 h |
 | Taxa de amostragem | 24.000 Hz |
@@ -25,9 +25,18 @@ DOI: 10.5281/zenodo.19453065 — https://zenodo.org/records/19453065
 | Formato | WAV, PCM 16 bit |
 | Classes | 11 (10 espécies + Background) |
 | Treino | 200 amostras por classe |
-| Validação | 50 amostras por classe |
+| Validação | 50 por classe, exceto Great Tit com 49 → 549 no total |
 | Teste | 50 por classe — **oculto**, retido pelos organizadores |
 | Licença | CC BY-SA 4.0 |
+| Arquivo | `BioDCASE2026_TinyML_Development_Dataset.zip` (242,1 MB) |
+| MD5 | `6912585e35d39e9549d391336042a56e` |
+
+**Procedência** (útil para a apresentação): gravações feitas em diversos locais
+na Alemanha com unidades **eciPi**, da OekoFor, e anotadas por **Ralph Martin**,
+com atenção à centralização das vocalizações nos recortes. Isso explica por que
+os clipes têm exatamente 3 s com o canto centralizado — não é áudio bruto de
+campo, é um dataset curado. Vale mencionar como limitação: em operação real, o
+dispositivo não recebe janelas convenientemente centradas na vocalização.
 
 Padrão de nome dos arquivos:
 
@@ -64,6 +73,61 @@ datamodule:
 ```
 
 O caminho pode ser relativo ao diretório de onde o script é executado.
+
+### 2b. Estrutura real do dataset (verificada após extração)
+
+> O `Readme.md` do Zenodo está **incorreto** em dois pontos. O que vale é o que
+> foi verificado no zip extraído, abaixo.
+
+O zip tem `Train/` e `Validation/` **na raiz** — não existe a pasta externa
+`Development_Set/` que o Readme do Zenodo mostra:
+
+```
+Dados/
+├── Train/
+│   ├── Background/
+│   ├── Common Chaffinch/
+│   └── ...
+└── Validation/
+    ├── Background/
+    ├── Common Chaffinch/
+    └── ...
+```
+
+**Nomenclatura (corrige o Readme do Zenodo):**
+
+| | Convenção |
+|---|---|
+| Pastas de classe | **espaço** — `Common Chaffinch` |
+| Nomes de arquivo | **underscore** — `BioDCASE2026_TinyML_TRAIN_0201_Common_Chaffinch.wav` |
+
+As pastas batem com `submission/test_wav_files/` do framework, que também usa
+espaço. Os IDs são sequenciais globalmente, não por classe.
+
+### 2c. Contagens reais (verificadas)
+
+| Classe | Train | Validação |
+|---|---|---|
+| Background | 200 | 50 |
+| Common Chaffinch | 200 | 50 |
+| Common Chiffchaff | 200 | 50 |
+| Eurasian Blackbird | 200 | 50 |
+| Eurasian Blackcap | 200 | 50 |
+| Eurasian Blue Tit | 200 | 50 |
+| Great Spotted Woodpecker | 200 | 50 |
+| **Great Tit** | 200 | **49** |
+| Mallard | 200 | 50 |
+| Song Thrush | 200 | 50 |
+| Tawny Owl | 200 | 50 |
+| **Total** | **2.200** | **549** |
+
+**O dataset tem 2.749 arquivos, não 2.750.** Great Tit tem 49 amostras de
+validação. Isso confirma o "549 clips" que Guimarães & Falk reportam no relatório
+deles — ou seja, eles avaliaram exatamente neste conjunto, e nossos números de
+validação são comparáveis aos da tabela de ablação deles.
+
+Propriedades de áudio conferidas em todas as 11 classes: **24.000 Hz, mono,
+16 bit, 3,00 s** — consistente com a especificação.
 
 ### 3. Conferir a estrutura de pastas esperada
 
