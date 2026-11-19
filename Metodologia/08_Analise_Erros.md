@@ -66,6 +66,12 @@ Observações que valem checar nos dados:
 
 Confirmar cada hipótese nos dados antes de afirmar na apresentação.
 
+> **Atualização (19/11/2026):** a matriz de confusão do baseline reproduzido já
+> testou essas hipóteses. Duas se confirmaram (Paridae, Tawny Owl), duas ficaram
+> fracas (Turdus, Mallard) e **a do Great Spotted Woodpecker foi refutada** — ela
+> não é uma classe distinta, é atratora de erro. Resultados e leitura completa em
+> `Resultados/baseline/README.md`.
+
 ### 3. Selecionar e visualizar erros concretos
 
 Escolher de 5 a 10 casos errados e, para cada um, montar uma figura com:
