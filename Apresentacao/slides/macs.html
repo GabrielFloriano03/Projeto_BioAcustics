@@ -1,0 +1,19 @@
+<section id="macs" class="dark">
+<p class="eyebrow">ACHADO INTERMEDIÁRIO</p>
+<h2>Menos parâmetros, cinco vezes mais contas</h2>
+<table class="data">
+<tr><th width="34%">Sistema</th><th width="22%">Parâmetros</th><th width="22%">MACs</th><th width="22%">Tempo no chip</th></tr>
+<tr><td>Hai et al. (ranking #1)</td><td class="mono">—</td><td class="mono">5,38 M</td><td class="mono">92,7 ms (medido)</td></tr>
+<tr class="band"><td>Baseline</td><td class="mono">97 163</td><td class="mono">23,33 M</td><td class="mono">330 ms (medido)</td></tr>
+<tr><td><b>Lite-Perch</b></td><td class="mono"><b>81 451</b></td><td class="mono"><b>114,56 M</b></td><td class="mono"><b>~1 900 ms (estimado)</b></td></tr>
+</table>
+<p class="lead" style="margin-top:48px">O Lite-Perch tem <b>16% menos parâmetros</b> que o baseline e <b>4,9× mais computação</b>. E 21 vezes mais MACs que a solução de ranking #1.</p>
+<p class="small">A causa é arquitetural: ele preserva os 133 quadros do início ao fim, para manter a estrutura temporal. O baseline reduz resolução cedo, e suas convoluções profundas rodam sobre mapas minúsculos.</p>
+<aside>Este achado é nosso, não veio de nenhum relatório. E dá evidência própria para a tese central da apresentação.
+
+A estimativa de tempo usa calibração: Hai et al. mediram dois sistemas no mesmo hardware, 5,38 M MACs em 92,7 ms e 23,33 M em 330 ms. Dá cerca de 60 mil MACs por milissegundo, os dois pontos a 20% um do outro.
+
+Ser honesto: é estimativa, e a razão MACs por milissegundo varia entre arquiteturas — convoluções depthwise têm eficiência pior. Mas a ordem de grandeza é robusta.
+
+Conclusão: contagem de parâmetros e tamanho de modelo são proxies enganosos de custo num microcontrolador.</aside>
+</section>

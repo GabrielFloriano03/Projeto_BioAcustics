@@ -1,0 +1,53 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-23T13:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "BioDCASE 2026 Tarefa 3 — Reprodução",
+  "order": [
+    "cover",
+    "problema",
+    "edge",
+    "mcu",
+    "audio",
+    "ruido",
+    "metricas",
+    "desafio",
+    "dataset",
+    "baseline",
+    "reproducao",
+    "oficiais",
+    "critica-tempo",
+    "alvo",
+    "pergunta",
+    "arquitetura",
+    "macs",
+    "protocolo",
+    "tabela-s",
+    "pcen",
+    "implantavel",
+    "erros",
+    "licoes",
+    "limitacoes",
+    "fim"
+  ],
+  "sections": {
+    "s1": { "description": "Por que monitorar aves por áudio em hardware de baixo consumo", "start": "cover" },
+    "s2": { "description": "Fundamentos: microcontrolador, espectrograma mel e as métricas da tarefa", "start": "mcu" },
+    "s3": { "description": "O desafio BioDCASE e a reprodução do baseline oficial", "start": "desafio" },
+    "s4": { "description": "Metodologia: escolha do alvo, replicação e correções de protocolo", "start": "oficiais" },
+    "s5": { "description": "Resultados: a tabela S e a análise de erro", "start": "tabela-s" },
+    "s6": { "description": "Discussão crítica, limitações e conclusão", "start": "licoes" }
+  },
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

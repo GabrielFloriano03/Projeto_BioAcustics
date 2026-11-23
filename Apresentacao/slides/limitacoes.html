@@ -1,0 +1,31 @@
+<section id="limitacoes">
+<p class="eyebrow">DISCUSSÃO</p>
+<h2>O que este trabalho não mostra</h2>
+<div class="row2">
+<div class="col">
+<h3>Escopo que cortamos por decisão</h3>
+<ul class="small-list">
+<li>Destilação a partir do Perch 2.0 e <i>embedding hint</i> — respondem por cerca de dois terços do ganho deles</li>
+<li>86,3 mil clipes externos do Xeno-canto</li>
+<li>Calibração de limiar, augmentação e compressão</li>
+<li>Não compramos a placa ESP32-S3</li>
+</ul>
+</div>
+<div class="col">
+<h3>Limites do que medimos</h3>
+<ul class="small-list">
+<li>Validação, não o teste oculto: <b>não comparável à tabela oficial</b></li>
+<li>Tempo e RAM não medidos no chip — o emulador QEMU não funciona</li>
+<li>Melhor época selecionada na própria validação (como no trabalho original)</li>
+<li>Sobreajuste severo: perda de treino 0,003 contra validação acima de 2,6</li>
+<li>A parametrização do banco de Gabor é suposição nossa</li>
+</ul>
+</div>
+</div>
+<p class="lead" style="margin-top:40px; font-size:34px">Nosso melhor resultado sem professor é 0,6636. A linha 4 deles, com professor, é 0,7274. <b>A distância de 6,4 pontos é exatamente o que fomos medir.</b></p>
+<aside>Declarar limitação é critério de qualidade, não confissão de fraqueza. Uma banca desconfia mais de um trabalho sem limitações declaradas.
+
+Se perguntarem "vocês bateram o vencedor?": a resposta honesta começa reconhecendo que medimos em conjuntos diferentes. Validação contra teste oculto não se compara.
+
+Sobre a placa: os participantes também não mediram tempo e RAM — quem mediu foram os organizadores. A placa serve para autoverificação, e duas submissões oficiais também constam sem esses números.</aside>
+</section>

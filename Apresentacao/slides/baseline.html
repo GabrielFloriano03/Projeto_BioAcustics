@@ -1,0 +1,20 @@
+<section id="baseline" class="accent">
+<p class="eyebrow">UMA PERGUNTA PARA A TURMA</p>
+<h2>O baseline acerta 56% — mas tem AUC de 0,89</h2>
+<div class="row2" style="margin-bottom:48px">
+<div class="card stat" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.3)">
+<p class="big" style="color:#F7F5EF">0,5647</p>
+<p style="color:#F7F5EF">acurácia top-1, em 11 classes</p>
+</div>
+<div class="card stat" style="background:rgba(255,255,255,0.14); border-color:rgba(255,255,255,0.3)">
+<p class="big" style="color:#F7F5EF">0,8921</p>
+<p style="color:#F7F5EF">ROC AUC</p>
+</div>
+</div>
+<p class="lead" style="color:#F7F5EF; font-size:36px">O que essa combinação significa?</p>
+<aside>PARAR AQUI e perguntar à turma antes de responder. É o melhor momento didático da apresentação.
+
+A resposta: AUC alto com acurácia baixa quer dizer que o modelo ORDENA bem as classes — a classe certa costuma estar entre as mais pontuadas — mas erra o argmax. Não é um problema de representação, é de decisão.
+
+Isso levantou a hipótese de que calibrar limiares por classe traria ganho de graça. Acabou ficando fora do escopo pelo prazo, e entra como trabalho futuro.</aside>
+</section>

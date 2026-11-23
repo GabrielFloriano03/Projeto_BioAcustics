@@ -1,0 +1,24 @@
+<section id="erros">
+<p class="eyebrow">RESULTADOS · ANÁLISE DE ERRO</p>
+<h2>Onde o melhor modelo erra</h2>
+<div class="split">
+<div class="col" style="flex:1.2">
+<img src="/_blob/42549578ac85d29e1116066f654dd1cc" alt="Matriz de confusão 11 por 11 do modelo S2, com acurácia 0,6576; a diagonal domina e os maiores erros ficam entre espécies aparentadas" width="960" height="640" class="shot" style="object-fit:contain">
+</div>
+<div class="col" style="flex:0.8">
+<h3>O que confirmou</h3>
+<p class="small">Blue Tit e Great Tit se confundem — são da mesma família, Paridae. Tawny Owl é das mais fáceis: vocaliza em frequência bem mais baixa.</p>
+<h3 style="margin-top:28px">O que refutou</h3>
+<p class="small">Supúnhamos que o Great Spotted Woodpecker seria fácil, por produzir percussão e não canto tonal. No baseline ele era o oposto: uma <b>atratora de erro</b>, recebendo confusões de quase todas as outras classes.</p>
+<h3 style="margin-top:28px">O que melhorou</h3>
+<p class="small">Song Thrush 20 → 30 acertos. Mallard 34 → 42. Chiffchaff 24 → 35. E o efeito atrator praticamente sumiu.</p>
+</div>
+</div>
+<aside>Mostrar a matriz e deixar a plateia ler antes de narrar.
+
+Fomos honestos ao registrar uma hipótese nossa que os dados derrubaram: achávamos que o drumming do pica-pau o tornaria facilmente separável. No baseline acontecia o contrário — era para onde o modelo mandava o que não reconhecia.
+
+Com a arquitetura Lite-Perch a estrutura de erro ficou mais difusa: nenhuma classe domina as confusões. Isso é sinal de um modelo melhor, não só de acurácia maior.
+
+O modelo distingue bem ave de não-ave: Background acerta 45 de 50. O difícil é qual espécie.</aside>
+</section>

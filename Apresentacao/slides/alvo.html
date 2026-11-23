@@ -1,0 +1,32 @@
+<section id="alvo">
+<p class="eyebrow">METODOLOGIA · ESCOLHA DO ALVO</p>
+<h2>Replicar o Lite-Perch, não o ranking #1</h2>
+<div class="split">
+<div class="col" style="flex:1">
+<h3>Por que descartamos Hai et al. (#1)</h3>
+<p class="small">O ganho de acurácia vem de destilação a partir de um <b>pool de 19 modelos professores</b>, descritos só genericamente. Nenhum é especificado. Replicar exigiria adivinhar 19 arquiteturas.</p>
+<h3 style="margin-top:36px">Por que escolhemos Guimarães &amp; Falk</h3>
+<p class="small">Arquitetura camada por camada, todos os hiperparâmetros, os parâmetros do frontend — e uma <b>tabela de ablação cumulativa</b>, que dá seis pontos de verificação em vez de um número final.</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card">
+<h3>A ablação deles</h3>
+<table class="tight">
+<tr><th width="60%">Sistema</th><th width="20%">Acc.</th><th width="20%">Params</th></tr>
+<tr><td>Professor: Perch 2.0</td><td class="mono">0,8925</td><td class="mono">—</td></tr>
+<tr class="band"><td>0 · Baseline, sem destilação</td><td class="mono">0,5628</td><td class="mono">97k</td></tr>
+<tr><td>1 · + destilação de logits</td><td class="mono">0,5974</td><td class="mono">97k</td></tr>
+<tr class="band"><td>2 · + frontend PCEN</td><td class="mono">0,6497</td><td class="mono">97k</td></tr>
+<tr><td>3 · + embedding hint</td><td class="mono">0,6952</td><td class="mono">97k</td></tr>
+<tr class="band"><td>4 · + arquitetura nova</td><td class="mono">0,7274</td><td class="mono">81k</td></tr>
+<tr><td>5 · + dados externos</td><td class="mono">0,7650</td><td class="mono">81k</td></tr>
+</table>
+</div>
+</div>
+</div>
+<aside>Explicar o critério de triagem que montamos antes de ler: se três ou mais itens de replicabilidade estivessem ausentes, trocaríamos de alvo. Hai et al. falhou nesse critério.
+
+A tabela de ablação é o que torna o relatório deles replicável de verdade: podemos conferir etapa por etapa em vez de só comparar o número final.
+
+Apontar para a tabela: a destilação está presente em TODAS as linhas de 1 a 5. Essa observação gerou a nossa pergunta de pesquisa, na próxima lâmina.</aside>
+</section>

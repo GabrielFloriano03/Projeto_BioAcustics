@@ -1,0 +1,20 @@
+<section id="reproducao">
+<p class="eyebrow">O DESAFIO · NOSSA REPRODUÇÃO</p>
+<h2>Baseline reproduzido</h2>
+<table class="data">
+<tr><th width="40%">Métrica</th><th width="20%">Oficial</th><th width="25%">Nosso (3 execuções)</th><th width="15%">Distância</th></tr>
+<tr><td>Acurácia top-1</td><td class="mono">0,5647</td><td class="mono">0,5780 ± 0,0092</td><td>1,45 σ</td></tr>
+<tr class="band"><td>ROC AUC</td><td class="mono">0,8921</td><td class="mono">0,8932 ± 0,0036</td><td>0,31 σ</td></tr>
+<tr><td>Tamanho do modelo</td><td class="mono">393 109 B</td><td class="mono">393 237 B</td><td>+0,03%</td></tr>
+<tr class="band"><td>Tamanho quantizado</td><td class="mono">111 408 B</td><td class="mono">110 968 B</td><td>−0,4%</td></tr>
+<tr class="hit"><td><b>MACs</b></td><td class="mono"><b>23 326 923</b></td><td class="mono"><b>23 326 923</b></td><td><b>exato</b></td></tr>
+</table>
+<div class="card card-accent" style="margin-top:44px">
+<p>Os MACs são determinísticos. Bater o número dígito por dígito confirma a arquitetura com mais força do que a acurácia, que oscila porque o framework não fixa seed.</p>
+</div>
+<aside>Este é o alicerce. Sem reproduzir o baseline não há comparação possível.
+
+As acurácias variam ~1,4 ponto porque o config do framework PyTorch não fixa seed. Os tamanhos e os MACs, que são determinísticos, batem.
+
+Subproduto importante que usamos o tempo todo depois: medimos o desvio entre execuções em 0,92 pp. Isso dá a régua — qualquer melhoria abaixo de ~1,8 pp não se distingue de ruído.</aside>
+</section>
