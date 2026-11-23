@@ -77,3 +77,78 @@ MACs sugerem que, mesmo com o PCEN portado, o tempo seria desfavorável.
 
 Hai et al. tinham razão ao escrever, no resumo deles, que não basta escolher um
 modelo compacto pela contagem de parâmetros. O Lite-Perch é o contraexemplo.
+
+---
+
+# S2 — arquitetura Lite-Perch sem professor
+
+Primeira célula da tabela S preenchida. É um número que **não existe no
+relatório original**: na ablação deles, a destilação está presente em todas as
+linhas de 1 a 5.
+
+## O resultado inverte de sinal conforme a política de checkpoint
+
+| Sistema | Última época | Melhor época |
+|---|---|---|
+| Baseline (média de 3 runs) | 0,5780 ± 0,0092 | 0,5883 ± 0,0065 |
+| **S2 Lite-Perch** | **0,5464** | **0,6266** |
+| Diferença | **−3,16 pp** | **+3,83 pp** |
+
+Ambas as diferenças estão muito acima do limiar de ruído de 1,8 pp que medimos
+(−3,4 e +5,9 desvios respectivamente). Não é flutuação: é consequência direta
+de **qual época é exportada**.
+
+## Por que a divergência é tão grande
+
+| | Baseline | S2 Lite-Perch |
+|---|---|---|
+| Perda de treino final | 0,81 | **0,25** |
+| Perda de validação final | 1,39 | **3,22** |
+| Melhor época | 86 de 97 | 108 de 120 |
+| Queda da melhor para a última | 1,6 pp | **8,0 pp** |
+
+O Lite-Perch sobreajusta muito mais: 120 épocas, sem augmentação, 2.200
+amostras, e um modelo com 114,6 M MACs. A perda de validação sobe para 3,2
+enquanto a de treino cai para 0,25. Quanto mais sobreajustado, mais ruidosas as
+épocas finais — e o framework exporta justamente a última.
+
+**Guimarães & Falk exportam o melhor checkpoint** ("best accuracy checkpoint").
+Comparar nossa última época com os números deles não tem sentido.
+
+## Leitura pela melhor época (comparação justa)
+
+Pela política que o trabalho original usa, **a arquitetura Lite-Perch rende
++3,83 pp sozinha, sem nenhum professor.**
+
+Guimarães & Falk reportam **+3,2 pp** para o mesmo componente (linha 3 → 4 da
+ablação, 0,6952 → 0,7274). Os pontos de operação são diferentes — o deles é
+sobre destilação e PCEN já aplicados, o nosso sobre o baseline puro — mas a
+magnitude é próxima.
+
+**Isso responde a pergunta que motivou o trabalho:** o ganho da arquitetura é
+largamente independente da destilação. Não é um efeito que só aparece quando há
+professor.
+
+## Custo
+
+| | Baseline | S2 Lite-Perch |
+|---|---|---|
+| Parâmetros | 97.163 | 81.451 |
+| MACs | 23,33 M | 114,56 M |
+| `.tflite` float | 394.721 B | 371.067 B |
+| `.tflite` int8 | 110.968 B | 150.323 B |
+| Razão de quantização | 3,6× | 2,5× |
+
+O ganho de 3,8 pp custa **4,9× mais computação**. Pela calibração de MACs, isso
+levaria a inferência de ~330 ms para ~1.900 ms no ESP32-S3.
+
+## Pendência metodológica
+
+O framework exporta a última época, e os artefatos (`.tflite`, acurácia
+quantizada) correspondem a ela. As acurácias de melhor época acima vêm dos logs
+de treino, que registram validação a cada época — são válidas para comparação,
+mas **não correspondem ao modelo exportado**.
+
+Para corrigir de fato seria preciso salvar o melhor checkpoint e recarregá-lo
+antes da exportação, e então reexecutar também o baseline, para a comparação
+seguir justa. Decisão pendente, ver seção de pendências no `RETOMAR.md`.
