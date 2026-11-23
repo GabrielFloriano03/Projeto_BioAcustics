@@ -1,10 +1,19 @@
 # Apresentação — 30 minutos
 
-Fonte do deck publicado em
-https://claude.ai/artifact/FKJpi9xXrQTmG41xBoFYA8
+**Arquivo para apresentar: `Apresentacao_BioDCASE_Tarefa3.pptx`** — 25 lâminas,
+16:9, com notas do apresentador em todas. Verificado abrindo no PowerPoint 16
+sem reparo.
 
-25 lâminas, com notas do apresentador em cada uma (o `<aside>` ao fim de cada
-arquivo de slide). O deck exporta para PPTX e PDF pelo menu da própria página.
+Gerado por `scripts/gerar_pptx.py`. O conteúdo visual é definido no próprio
+script; as notas são lidas dos `<aside>` em `slides/*.html`, para não existirem
+duas fontes do mesmo texto. Para regerar:
+
+```
+python scripts/gerar_pptx.py
+```
+
+A pasta `slides/` e `deck.json` / `deck.css` são a fonte do mesmo deck publicado
+como artifact em https://claude.ai/artifact/FKJpi9xXrQTmG41xBoFYA8
 
 ## Orçamento de tempo
 
@@ -29,7 +38,9 @@ arquivo de slide). O deck exporta para PPTX e PDF pelo menu da própria página.
 ## Estrutura dos arquivos
 
 ```
-deck.json            índice: ordem, seções, tipografia
-deck.css             estilos compartilhados
-slides/<id>.html     uma lâmina por arquivo, com notas em <aside>
+Apresentacao_BioDCASE_Tarefa3.pptx   o arquivo para apresentar
+img/                                 imagens usadas nas lâminas
+deck.json                            índice: ordem, seções, tipografia
+deck.css                             estilos compartilhados
+slides/<id>.html                     fonte do artifact; as notas vêm daqui
 ```
