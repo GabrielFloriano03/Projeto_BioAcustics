@@ -39,3 +39,6 @@ desktop.ini
 
 # --- Resultados gerados (figuras e logs podem ser regerados) ---
 Resultados/**/*.png
+
+# scripts temporarios de inspecao
+scripts/_*.sh
