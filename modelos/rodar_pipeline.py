@@ -31,6 +31,8 @@ if usar_pcen:
       FeatureHandlerPCEN.PCEN_S, FeatureHandlerPCEN.PCEN_ALPHA,
       FeatureHandlerPCEN.PCEN_DELTA, FeatureHandlerPCEN.PCEN_R,
       FeatureHandlerPCEN.MEL_LOW_HZ, FeatureHandlerPCEN.MEL_HIGH_HZ))
+  print('           inicio={}  escala={}'.format(
+      FeatureHandlerPCEN.PCEN_INICIO, FeatureHandlerPCEN.PCEN_ESCALA))
 else:
   print('frontend : log-mel em ponto fixo (padrao do framework)')
 

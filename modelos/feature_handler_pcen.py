@@ -20,8 +20,23 @@
 # implementation". E por isso que a submissao deles aparece na tabela oficial
 # sem RAM e sem tempo de inferencia. Ver Metodologia/05_Replicacao.md.
 
+#
+# DOIS DETALHES QUE O RELATORIO NAO ESPECIFICA (conferencia de 07/12/2026)
+# 1. O estado inicial de M. O librosa usa lfilter_zi, isto e, M parte como se a
+#    entrada anterior fosse 1,0. Com audio em [-1, 1] as energias mel sao muito
+#    menores que 1, e o filtro leva ate ~2 s para "acordar": em media 40% do
+#    sonograma sai apagado. Os treinos S1/S3 de 23/11 usaram esse padrao.
+# 2. A escala da entrada. Ela decide se E/M^alpha fica abaixo ou acima de
+#    delta = 10, ou seja, se a compressao r = 0,25 chega a agir.
+# Ambos sao escolhidos por variavel de ambiente; o padrao reproduz 23/11.
+#   PCEN_INICIO = librosa | primeiro_quadro
+#   PCEN_ESCALA = unitaria (audio em [-1, 1]) | int16 (escala do arquivo)
+
+import os
+
 import librosa
 import numpy as np
+import scipy.signal
 
 from feature_handler import FeatureHandler
 
@@ -41,6 +56,12 @@ class FeatureHandlerPCEN(FeatureHandler):
   # faixa mel do Lite-Perch (o baseline usa 125-7500 Hz)
   MEL_LOW_HZ = 50
   MEL_HIGH_HZ = 12000
+
+  # detalhes nao especificados no relatorio (ver cabecalho)
+  PCEN_INICIO = os.environ.get('PCEN_INICIO', 'librosa')
+  PCEN_ESCALA = os.environ.get('PCEN_ESCALA', 'unitaria')
+  assert PCEN_INICIO in ('librosa', 'primeiro_quadro'), PCEN_INICIO
+  assert PCEN_ESCALA in ('unitaria', 'int16'), PCEN_ESCALA
 
   def define(self):
     # nao chamamos super().define(): nao usamos o caminho em ponto fixo
@@ -62,6 +83,8 @@ class FeatureHandlerPCEN(FeatureHandler):
       peak = np.max(np.abs(x))
       if peak > 0:
         x = x / peak
+    if self.PCEN_ESCALA == 'int16':
+      x = x * np.iinfo(np.int16).max
 
     sr = int(self.cfg['target_sample_rate'])
     n_fft = int(self.cfg['window_len'])
@@ -78,11 +101,15 @@ class FeatureHandlerPCEN(FeatureHandler):
 
     # PCEN sobre as energias lineares.
     # b = s (coeficiente do IIR), gain = alpha, bias = delta, power = r
+    zi = None
+    if self.PCEN_INICIO == 'primeiro_quadro':
+      # M parte do primeiro quadro: M(0) = E(0), sem transitorio
+      zi = scipy.signal.lfilter_zi([self.PCEN_S], [1, self.PCEN_S - 1]) * mel[:, :1]
     x_t = librosa.pcen(
         mel, sr=sr, hop_length=hop,
         b=self.PCEN_S, gain=self.PCEN_ALPHA,
         bias=self.PCEN_DELTA, power=self.PCEN_R,
-        eps=self.PCEN_EPS,
+        eps=self.PCEN_EPS, zi=zi,
     ).astype(np.float32)
 
     # o mel do librosa ja sai como (n_mels, n_frames); nao transpor

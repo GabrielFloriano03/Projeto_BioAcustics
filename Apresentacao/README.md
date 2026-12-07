@@ -15,6 +15,22 @@ python scripts/gerar_pptx.py
 A pasta `slides/` e `deck.json` / `deck.css` são a fonte do mesmo deck publicado
 como artifact em https://claude.ai/artifact/FKJpi9xXrQTmG41xBoFYA8
 
+## Versão para a turma de Biologia
+
+**`Apresentacao_Biologia.pptx`** — 22 lâminas, 29:00 de fala, resultados traduzidos
+em "acertos a cada 100 cantos". Roteiro completo, com tempos, falas, pontos de
+controle e perguntas prováveis, em **`ROTEIRO_Biologia.md`**. Os dois saem da
+mesma fonte:
+
+```
+python scripts/gerar_figuras_biologia.py   # sonogramas, uma vez
+python scripts/gerar_pptx_biologia.py
+```
+
+**O `.pptx` recebe edições feitas à mão no PowerPoint.** Se ele foi salvo depois da
+última geração, o script não o sobrescreve: grava a nova versão em
+`Apresentacao_Biologia_gerada.pptx` e avisa.
+
 ## Orçamento de tempo
 
 | Bloco | Lâminas | Tempo |

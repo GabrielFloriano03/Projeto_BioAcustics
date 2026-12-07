@@ -1,0 +1,229 @@
+============================================================
+CONFIGURACAO DO RUN
+============================================================
+frontend : PCEN  s=0.145 alpha=0.8 delta=10.0 r=0.25  mel 50-12000 Hz
+           inicio=primeiro_quadro  escala=unitaria
+treino   : cosine com warmup de 5 epocas + melhor checkpoint
+============================================================
+Hello Tiny ML 2026 - pytorch framework, version: 1.0
+DatamoduleTinyMl load cache with id: [cache_pcen_pq_u] and filter: [Train] ...
+DatamoduleTinyMl load cache with id: [cache_pcen_pq_u] and filter: [Validation] ...
+DatamoduleTinyMl load cache with id: [cache_pcen_pq_u] and filter: [Validation] ...
+
+--
+DatamoduleTinyMl info: 
+label dict:  {'Background': 0, 'Common Chaffinch': 1, 'Common Chiffchaff': 2, 'Eurasian Blackbird': 3, 'Eurasian Blackcap': 4, 'Eurasian Blue Tit': 5, 'Great Spotted Woodpecker': 6, 'Great Tit': 7, 'Mallard': 8, 'Song Thrush': 9, 'Tawny Owl': 10}
+feature size at load:  (1, 40, 133)
+--
+
+----------------------------------------------------------------
+        Layer (type)               Output Shape         Param #
+================================================================
+            Conv2d-1          [-1, 32, 40, 133]           2,592
+              ReLU-2          [-1, 32, 40, 133]               0
+         MaxPool2d-3          [-1, 32, 20, 133]               0
+            Conv2d-4          [-1, 64, 20, 133]          18,496
+              ReLU-5          [-1, 64, 20, 133]               0
+         MaxPool2d-6          [-1, 64, 10, 133]               0
+            Conv2d-7          [-1, 64, 10, 133]          36,928
+              ReLU-8          [-1, 64, 10, 133]               0
+ AdaptiveAvgPool2d-9           [-1, 64, 1, 133]               0
+           Conv1d-10              [-1, 64, 133]             512
+           Conv1d-11              [-1, 64, 133]           4,096
+        GroupNorm-12              [-1, 64, 133]             128
+             ReLU-13              [-1, 64, 133]               0
+    TemporalBlock-14              [-1, 64, 133]               0
+           Conv1d-15              [-1, 64, 133]             512
+           Conv1d-16              [-1, 64, 133]           4,096
+        GroupNorm-17              [-1, 64, 133]             128
+             ReLU-18              [-1, 64, 133]               0
+    TemporalBlock-19              [-1, 64, 133]               0
+           Conv1d-20              [-1, 64, 133]             512
+           Conv1d-21              [-1, 64, 133]           4,096
+        GroupNorm-22              [-1, 64, 133]             128
+             ReLU-23              [-1, 64, 133]               0
+    TemporalBlock-24              [-1, 64, 133]               0
+           Conv1d-25              [-1, 64, 133]             512
+           Conv1d-26              [-1, 64, 133]           4,096
+        GroupNorm-27              [-1, 64, 133]             128
+             ReLU-28              [-1, 64, 133]               0
+    TemporalBlock-29              [-1, 64, 133]               0
+          Dropout-30                  [-1, 128]               0
+           Linear-31                   [-1, 32]           4,128
+             ReLU-32                   [-1, 32]               0
+           Linear-33                   [-1, 11]             363
+================================================================
+Total params: 81,451
+Trainable params: 81,451
+Non-trainable params: 0
+----------------------------------------------------------------
+Input size (MB): 0.02
+Forward/backward pass size (MB): 9.16
+Params size (MB): 0.31
+Estimated Total Size (MB): 9.49
+----------------------------------------------------------------
+
+Train model on device: cuda:0...
+Scheduler: cosine com warmup linear de 5 epocas
+Checkpoint: melhor acuracia de validacao
+
+Epoch 001 - train loss: 2.4088, val: [loss: 2.3929, acc: 0.1275] lr: 0.000200
+Epoch 002 - train loss: 2.3241, val: [loss: 2.2062, acc: 0.2277] lr: 0.000400
+Epoch 003 - train loss: 2.1163, val: [loss: 2.0765, acc: 0.2587] lr: 0.000600
+Epoch 004 - train loss: 2.0498, val: [loss: 2.0015, acc: 0.2750] lr: 0.000800
+Epoch 005 - train loss: 2.0088, val: [loss: 1.9447, acc: 0.3169] lr: 0.001000
+Epoch 006 - train loss: 1.9578, val: [loss: 1.9740, acc: 0.2878] lr: 0.001000
+Epoch 007 - train loss: 1.9145, val: [loss: 1.9002, acc: 0.3333] lr: 0.001000
+Epoch 008 - train loss: 1.8551, val: [loss: 1.7755, acc: 0.3698] lr: 0.000999
+Epoch 009 - train loss: 1.7738, val: [loss: 1.7075, acc: 0.4408] lr: 0.000998
+Epoch 010 - train loss: 1.6759, val: [loss: 1.5888, acc: 0.4517] lr: 0.000997
+Epoch 011 - train loss: 1.6267, val: [loss: 1.5798, acc: 0.4590] lr: 0.000995
+Epoch 012 - train loss: 1.5909, val: [loss: 1.5916, acc: 0.4317] lr: 0.000993
+Epoch 013 - train loss: 1.4873, val: [loss: 1.5713, acc: 0.4627] lr: 0.000991
+Epoch 014 - train loss: 1.4839, val: [loss: 1.4272, acc: 0.4882] lr: 0.000988
+Epoch 015 - train loss: 1.4508, val: [loss: 1.4073, acc: 0.5009] lr: 0.000985
+Epoch 016 - train loss: 1.3824, val: [loss: 1.3837, acc: 0.5100] lr: 0.000981
+Epoch 017 - train loss: 1.3398, val: [loss: 1.4173, acc: 0.4882] lr: 0.000978
+Epoch 018 - train loss: 1.3143, val: [loss: 1.3146, acc: 0.5319] lr: 0.000973
+Epoch 019 - train loss: 1.2461, val: [loss: 1.3176, acc: 0.5355] lr: 0.000969
+Epoch 020 - train loss: 1.2218, val: [loss: 1.3181, acc: 0.5446] lr: 0.000964
+Epoch 021 - train loss: 1.2047, val: [loss: 1.2429, acc: 0.5756] lr: 0.000959
+Epoch 022 - train loss: 1.1550, val: [loss: 1.2090, acc: 0.5902] lr: 0.000953
+Epoch 023 - train loss: 1.1429, val: [loss: 1.2245, acc: 0.5756] lr: 0.000947
+Epoch 024 - train loss: 1.0813, val: [loss: 1.1836, acc: 0.5865] lr: 0.000941
+Epoch 025 - train loss: 1.0297, val: [loss: 1.2140, acc: 0.5938] lr: 0.000934
+Epoch 026 - train loss: 0.9908, val: [loss: 1.2088, acc: 0.5902] lr: 0.000927
+Epoch 027 - train loss: 0.9687, val: [loss: 1.1604, acc: 0.6230] lr: 0.000920
+Epoch 028 - train loss: 0.9374, val: [loss: 1.1262, acc: 0.6302] lr: 0.000912
+Epoch 029 - train loss: 0.9223, val: [loss: 1.1751, acc: 0.6175] lr: 0.000905
+Epoch 030 - train loss: 0.8855, val: [loss: 1.1367, acc: 0.6211] lr: 0.000896
+Epoch 031 - train loss: 0.8113, val: [loss: 1.1286, acc: 0.6284] lr: 0.000888
+Epoch 032 - train loss: 0.8069, val: [loss: 1.1483, acc: 0.6248] lr: 0.000879
+Epoch 033 - train loss: 0.7870, val: [loss: 1.0833, acc: 0.6503] lr: 0.000870
+Epoch 034 - train loss: 0.7021, val: [loss: 1.1933, acc: 0.6193] lr: 0.000861
+Epoch 035 - train loss: 0.6788, val: [loss: 1.1315, acc: 0.6230] lr: 0.000851
+Epoch 036 - train loss: 0.6563, val: [loss: 1.1216, acc: 0.6466] lr: 0.000841
+Epoch 037 - train loss: 0.6414, val: [loss: 1.2894, acc: 0.6102] lr: 0.000831
+Epoch 038 - train loss: 0.5957, val: [loss: 1.1030, acc: 0.6667] lr: 0.000821
+Epoch 039 - train loss: 0.5293, val: [loss: 1.0844, acc: 0.6594] lr: 0.000810
+Epoch 040 - train loss: 0.5148, val: [loss: 1.3432, acc: 0.5902] lr: 0.000799
+Epoch 041 - train loss: 0.5046, val: [loss: 1.1447, acc: 0.6503] lr: 0.000788
+Epoch 042 - train loss: 0.4493, val: [loss: 1.1273, acc: 0.6557] lr: 0.000777
+Epoch 043 - train loss: 0.4519, val: [loss: 1.1446, acc: 0.6594] lr: 0.000766
+Epoch 044 - train loss: 0.4043, val: [loss: 1.2300, acc: 0.6485] lr: 0.000754
+Epoch 045 - train loss: 0.3577, val: [loss: 1.2333, acc: 0.6630] lr: 0.000742
+Epoch 046 - train loss: 0.3352, val: [loss: 1.2077, acc: 0.6812] lr: 0.000730
+Epoch 047 - train loss: 0.3174, val: [loss: 1.3727, acc: 0.6594] lr: 0.000718
+Epoch 048 - train loss: 0.3160, val: [loss: 1.2983, acc: 0.6758] lr: 0.000705
+Epoch 049 - train loss: 0.2799, val: [loss: 1.2727, acc: 0.6648] lr: 0.000693
+Epoch 050 - train loss: 0.2306, val: [loss: 1.3237, acc: 0.6612] lr: 0.000680
+Epoch 051 - train loss: 0.2157, val: [loss: 1.2940, acc: 0.6776] lr: 0.000667
+Epoch 052 - train loss: 0.1847, val: [loss: 1.4397, acc: 0.6794] lr: 0.000655
+Epoch 053 - train loss: 0.1835, val: [loss: 1.5791, acc: 0.6466] lr: 0.000641
+Epoch 054 - train loss: 0.1894, val: [loss: 1.4146, acc: 0.6594] lr: 0.000628
+Epoch 055 - train loss: 0.2102, val: [loss: 1.4395, acc: 0.6557] lr: 0.000615
+Epoch 056 - train loss: 0.1823, val: [loss: 1.3905, acc: 0.6794] lr: 0.000602
+Epoch 057 - train loss: 0.1288, val: [loss: 1.4570, acc: 0.6557] lr: 0.000588W1207 08:54:00.557000 1603 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+Epoch 058 - train loss: 0.1200, val: [loss: 1.4857, acc: 0.6685] lr: 0.000575
+Epoch 059 - train loss: 0.1063, val: [loss: 1.5543, acc: 0.6685] lr: 0.000561
+Epoch 060 - train loss: 0.0973, val: [loss: 1.5798, acc: 0.6703] lr: 0.000548
+Epoch 061 - train loss: 0.0976, val: [loss: 1.5543, acc: 0.6740] lr: 0.000534
+Epoch 062 - train loss: 0.0696, val: [loss: 1.5841, acc: 0.6721] lr: 0.000520
+Epoch 063 - train loss: 0.0757, val: [loss: 1.6591, acc: 0.6485] lr: 0.000507
+Epoch 064 - train loss: 0.0762, val: [loss: 1.5988, acc: 0.6776] lr: 0.000493
+Epoch 065 - train loss: 0.0793, val: [loss: 1.6338, acc: 0.6557] lr: 0.000480
+Epoch 066 - train loss: 0.0628, val: [loss: 1.6112, acc: 0.6849] lr: 0.000466
+Epoch 067 - train loss: 0.0537, val: [loss: 1.6826, acc: 0.6630] lr: 0.000452
+Epoch 068 - train loss: 0.0540, val: [loss: 1.7776, acc: 0.6284] lr: 0.000439
+Epoch 069 - train loss: 0.0617, val: [loss: 1.6921, acc: 0.6648] lr: 0.000425
+Epoch 070 - train loss: 0.0591, val: [loss: 1.7595, acc: 0.6648] lr: 0.000412
+Epoch 071 - train loss: 0.0405, val: [loss: 1.7822, acc: 0.6648] lr: 0.000398
+Epoch 072 - train loss: 0.0383, val: [loss: 1.7618, acc: 0.6630] lr: 0.000385
+Epoch 073 - train loss: 0.0470, val: [loss: 1.8276, acc: 0.6703] lr: 0.000372
+Epoch 074 - train loss: 0.0356, val: [loss: 1.7017, acc: 0.6758] lr: 0.000359
+Epoch 075 - train loss: 0.0231, val: [loss: 1.8316, acc: 0.6612] lr: 0.000345
+Epoch 076 - train loss: 0.0270, val: [loss: 1.8157, acc: 0.6648] lr: 0.000333
+Epoch 077 - train loss: 0.0389, val: [loss: 1.8145, acc: 0.6685] lr: 0.000320
+Epoch 078 - train loss: 0.0262, val: [loss: 1.8881, acc: 0.6703] lr: 0.000307
+Epoch 079 - train loss: 0.0219, val: [loss: 1.8176, acc: 0.6612] lr: 0.000295
+Epoch 080 - train loss: 0.0182, val: [loss: 1.8453, acc: 0.6740] lr: 0.000282
+Epoch 081 - train loss: 0.0173, val: [loss: 1.9757, acc: 0.6557] lr: 0.000270
+Epoch 082 - train loss: 0.0187, val: [loss: 1.8993, acc: 0.6776] lr: 0.000258
+Epoch 083 - train loss: 0.0186, val: [loss: 1.8679, acc: 0.6721] lr: 0.000246
+Epoch 084 - train loss: 0.0141, val: [loss: 1.9318, acc: 0.6630] lr: 0.000234
+Epoch 085 - train loss: 0.0128, val: [loss: 1.9856, acc: 0.6594] lr: 0.000223
+Epoch 086 - train loss: 0.0277, val: [loss: 2.0605, acc: 0.6466] lr: 0.000212
+Epoch 087 - train loss: 0.0271, val: [loss: 1.9525, acc: 0.6740] lr: 0.000201
+Epoch 088 - train loss: 0.0123, val: [loss: 1.9972, acc: 0.6648] lr: 0.000190
+Epoch 089 - train loss: 0.0102, val: [loss: 1.9664, acc: 0.6703] lr: 0.000179
+Epoch 090 - train loss: 0.0111, val: [loss: 1.9899, acc: 0.6721] lr: 0.000169
+Epoch 091 - train loss: 0.0090, val: [loss: 1.9926, acc: 0.6630] lr: 0.000159
+Epoch 092 - train loss: 0.0094, val: [loss: 1.9685, acc: 0.6776] lr: 0.000149
+Epoch 093 - train loss: 0.0073, val: [loss: 1.9706, acc: 0.6703] lr: 0.000139
+Epoch 094 - train loss: 0.0072, val: [loss: 2.0088, acc: 0.6612] lr: 0.000130
+Epoch 095 - train loss: 0.0083, val: [loss: 2.0462, acc: 0.6685] lr: 0.000121
+Epoch 096 - train loss: 0.0071, val: [loss: 2.0385, acc: 0.6776] lr: 0.000112
+Epoch 097 - train loss: 0.0072, val: [loss: 2.0532, acc: 0.6648] lr: 0.000104
+Epoch 098 - train loss: 0.0083, val: [loss: 2.0432, acc: 0.6703] lr: 0.000095
+Epoch 099 - train loss: 0.0068, val: [loss: 2.0340, acc: 0.6721] lr: 0.000088
+Epoch 100 - train loss: 0.0075, val: [loss: 2.0604, acc: 0.6721] lr: 0.000080
+Epoch 101 - train loss: 0.0058, val: [loss: 2.0778, acc: 0.6703] lr: 0.000073
+Epoch 102 - train loss: 0.0050, val: [loss: 2.0654, acc: 0.6721] lr: 0.000066
+Epoch 103 - train loss: 0.0048, val: [loss: 2.0658, acc: 0.6758] lr: 0.000059
+Epoch 104 - train loss: 0.0052, val: [loss: 2.0666, acc: 0.6776] lr: 0.000053
+Epoch 105 - train loss: 0.0064, val: [loss: 2.0692, acc: 0.6667] lr: 0.000047
+Epoch 106 - train loss: 0.0051, val: [loss: 2.0757, acc: 0.6758] lr: 0.000041
+Epoch 107 - train loss: 0.0062, val: [loss: 2.0763, acc: 0.6776] lr: 0.000036
+Epoch 108 - train loss: 0.0062, val: [loss: 2.0958, acc: 0.6721] lr: 0.000031
+Epoch 109 - train loss: 0.0050, val: [loss: 2.0747, acc: 0.6776] lr: 0.000027
+Epoch 110 - train loss: 0.0058, val: [loss: 2.0849, acc: 0.6685] lr: 0.000022
+Epoch 111 - train loss: 0.0051, val: [loss: 2.0801, acc: 0.6703] lr: 0.000019
+Epoch 112 - train loss: 0.0036, val: [loss: 2.0824, acc: 0.6703] lr: 0.000015
+Epoch 113 - train loss: 0.0049, val: [loss: 2.0840, acc: 0.6758] lr: 0.000012
+Epoch 114 - train loss: 0.0049, val: [loss: 2.0784, acc: 0.6721] lr: 0.000009
+Epoch 115 - train loss: 0.0049, val: [loss: 2.0723, acc: 0.6685] lr: 0.000007
+Epoch 116 - train loss: 0.0037, val: [loss: 2.0770, acc: 0.6685] lr: 0.000005
+Epoch 117 - train loss: 0.0047, val: [loss: 2.0782, acc: 0.6721] lr: 0.000003
+Epoch 118 - train loss: 0.0041, val: [loss: 2.0784, acc: 0.6721] lr: 0.000002
+Epoch 119 - train loss: 0.0053, val: [loss: 2.0780, acc: 0.6721] lr: 0.000001
+Epoch 120 - train loss: 0.0049, val: [loss: 2.0780, acc: 0.6721] lr: 0.000000
+Training of model finished!
+Restaurando melhor checkpoint: epoca 066 com acuracia 0.6849
+
+Save tflite model!
+Decompositions
+Decompositions (+00:00)
+WARNING:jax._src.xla_bridge:An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+/root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite
+/root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite 
+(+00:00)
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+/root/biodcase/BioDCASE-Tiny-2026/.venv/lib/python3.12/site-packages/ai_edge_litert/interpreter.py:480: UserWarning: Warning: Enabling `experimental_preserve_all_tensors` with the BUILTIN or AUTO op resolver is intended for debugging purposes only. Be aware that this can significantly increase memory usage by storing all intermediate tensors. If you encounter memory problems or are not actively debugging, consider disabling this option.
+  warnings.warn(
+
+Test model on device: cuda:0...
+
+Test accuracy: 0.6849
+Confusion matrix is saved in [/root/biodcase/BioDCASE-Tiny-2026/output/04_reports/pytorch/cm_LitePerch.png]
+Testing of model finished!
+
+Model evaluation before quantization: 
+Top-1 accuracy: 0.6849
+Area under ROC curve: 0.9300
+Completed evaluations for model saved in  /root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite
+Model quantization (model will be overwritten!) 
+Running Calibration::   0%|          | 0/62037 [00:00<?, ?it/s]Running Calibration::   1%|▏         | 806/62037 [00:00<00:07, 8059.91it/s]Running Calibration::   3%|▎         | 1696/62037 [00:00<00:07, 8445.73it/s]Running Calibration::   4%|▍         | 2633/62037 [00:00<00:06, 8862.20it/s]Running Calibration::   6%|▌         | 3520/62037 [00:00<00:06, 8855.08it/s]Running Calibration::   7%|▋         | 4419/62037 [00:00<00:06, 8901.45it/s]Running Calibration::   9%|▊         | 5317/62037 [00:00<00:06, 8922.28it/s]Running Calibration::  10%|█         | 6222/62037 [00:00<00:06, 8961.35it/s]Running Calibration::  11%|█▏        | 7120/62037 [00:00<00:06, 8897.44it/s]Running Calibration::  13%|█▎        | 8024/62037 [00:00<00:06, 8904.50it/s]Running Calibration::  14%|█▍        | 8926/62037 [00:01<00:05, 8938.67it/s]Running Calibration::  16%|█▌        | 9820/62037 [00:01<00:05, 8892.54it/s]Running Calibration::  17%|█▋        | 10710/62037 [00:01<00:05, 8845.13it/s]Running Calibration::  19%|█▊        | 11595/62037 [00:01<00:05, 8667.17it/s]Running Calibration::  20%|██        | 12513/62037 [00:01<00:05, 8817.71it/s]Running Calibration::  22%|██▏       | 13408/62037 [00:01<00:05, 8856.26it/s]Running Calibration::  23%|██▎       | 14305/62037 [00:01<00:05, 8889.26it/s]Running Calibration::  25%|██▍       | 15237/62037 [00:01<00:05, 9016.47it/s]Running Calibration::  26%|██▌       | 16140/62037 [00:01<00:05, 8949.48it/s]Running Calibration::  27%|██▋       | 17036/62037 [00:01<00:05, 8825.01it/s]Running Calibration::  29%|██▉       | 17920/62037 [00:02<00:05, 8745.12it/s]Running Calibration::  30%|███       | 18813/62037 [00:02<00:04, 8798.24it/s]Running Calibration::  32%|███▏      | 19705/62037 [00:02<00:04, 8830.53it/s]Running Calibration::  33%|███▎      | 20589/62037 [00:02<00:04, 8782.67it/s]Running Calibration::  35%|███▍      | 21476/62037 [00:02<00:04, 8801.24it/s]Running Calibration::  36%|███▌      | 22375/62037 [00:02<00:04, 8800.68it/s]Running Calibration::  38%|███▊      | 23279/62037 [00:02<00:04, 8841.68it/s]Running Calibration::  39%|███▉      | 24183/62037 [00:02<00:04, 8896.78it/s]Running Calibration::  40%|████      | 25087/62037 [00:02<00:04, 8832.34it/s]Running Calibration::  42%|████▏     | 25991/62037 [00:02<00:04, 8819.29it/s]Running Calibration::  43%|████▎     | 26895/62037 [00:03<00:03, 8812.56it/s]Running Calibration::  45%|████▍     | 27799/62037 [00:03<00:03, 8798.15it/s]Running Calibration::  46%|████▌     | 28679/62037 [00:03<00:03, 8695.20it/s]Running Calibration::  48%|████▊     | 29569/62037 [00:03<00:03, 8753.87it/s]Running Calibration::  49%|████▉     | 30460/62037 [00:03<00:03, 8799.96it/s]Running Calibration::  51%|█████     | 31341/62037 [00:03<00:03, 8782.91it/s]Running Calibration::  52%|█████▏    | 32220/62037 [00:03<00:03, 8753.87it/s]Running Calibration::  53%|█████▎    | 33115/62037 [00:03<00:03, 8807.42it/s]Running Calibration::  55%|█████▍    | 34014/62037 [00:03<00:03, 8836.89it/s]Running Calibration::  56%|█████▋    | 34918/62037 [00:03<00:03, 8823.13it/s]Running Calibration::  58%|█████▊    | 35822/62037 [00:04<00:02, 8877.50it/s]Running Calibration::  59%|█████▉    | 36726/62037 [00:04<00:02, 8865.28it/s]Running Calibration::  61%|██████    | 37630/62037 [00:04<00:02, 8872.70it/s]Running Calibration::  62%|██████▏   | 38534/62037 [00:04<00:02, 8833.58it/s]Running Calibration::  64%|██████▎   | 39438/62037 [00:04<00:02, 8797.28it/s]Running Calibration::  65%|██████▌   | 40342/62037 [00:04<00:02, 8841.63it/s]Running Calibration::  66%|██████▋   | 41246/62037 [00:04<00:02, 8794.10it/s]Running Calibration::  68%|██████▊   | 42150/62037 [00:04<00:02, 8776.65it/s]Running Calibration::  69%|██████▉   | 43082/62037 [00:04<00:02, 8936.06it/s]Running Calibration::  71%|███████   | 44024/62037 [00:04<00:01, 9078.88it/s]Running Calibration::  72%|███████▏  | 44933/62037 [00:05<00:01, 8985.98it/s]Running Calibration::  74%|███████▍  | 45833/62037 [00:05<00:01, 8865.63it/s]Running Calibration::  75%|███████▌  | 46721/62037 [00:05<00:01, 8817.59it/s]Running Calibration::  77%|███████▋  | 47612/62037 [00:05<00:01, 8843.64it/s]Running Calibration::  78%|███████▊  | 48497/62037 [00:05<00:01, 8757.98it/s]Running Calibration::  80%|███████▉  | 49382/62037 [00:05<00:01, 8757.46it/s]Running Calibration::  81%|████████  | 50269/62037 [00:05<00:01, 8790.42it/s]Running Calibration::  82%|████████▏ | 51149/62037 [00:05<00:01, 8761.35it/s]Running Calibration::  84%|████████▍ | 52026/62037 [00:05<00:01, 8631.34it/s]Running Calibration::  85%|████████▌ | 52917/62037 [00:05<00:01, 8712.41it/s]Running Calibration::  87%|████████▋ | 53794/62037 [00:06<00:00, 8727.53it/s]Running Calibration::  88%|████████▊ | 54732/62037 [00:06<00:00, 8920.06it/s]Running Calibration::  90%|████████▉ | 55625/62037 [00:06<00:00, 8861.47it/s]Running Calibration::  91%|█████████ | 56512/62037 [00:06<00:00, 8796.03it/s]Running Calibration::  93%|█████████▎| 57408/62037 [00:06<00:00, 8840.07it/s]Running Calibration::  94%|█████████▍| 58316/62037 [00:06<00:00, 8909.80it/s]Running Calibration::  95%|█████████▌| 59213/62037 [00:06<00:00, 8922.44it/s]Running Calibration::  97%|█████████▋| 60137/62037 [00:06<00:00, 9016.13it/s]Running Calibration::  98%|█████████▊| 61039/62037 [00:06<00:00, 8952.30it/s]Running Calibration:: 100%|█████████▉| 61935/62037 [00:07<00:00, 8935.42it/s]                                                                             Generating Quantization Parameters::   0%|          | 0/113 [00:00<?, ?it/s]Generating Quantization Parameters:: 100%|██████████| 113/113 [00:00<00:00, 11323.50it/s]
+Applying Transformations to tensors::   0%|          | 0/157 [00:00<?, ?it/s]Applying Transformations to tensors:: 100%|██████████| 157/157 [00:00<00:00, 115123.38it/s]
+WARNING:root:The model /root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite already exists in the folder. Overwriting the model since overwrite=True.
+Model name: /root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite
+Original model size: 362.37 KiB
+Quantized model size: 146.80 KiB
+Quantization Ratio: 0.41 (2.5x smaller)
+Total time: 20.10 ms
+Model evaluation after quantization: 
+Top-1 accuracy: 0.6230
+Area under ROC curve: 0.9175
+Completed evaluations for model saved in  /root/biodcase/BioDCASE-Tiny-2026/output/03_models/pytorch/LitePerch.tflite
+
+Skip deployment! For deployment change 'skip_deployment_flag' to 'False' in 'config.yaml'

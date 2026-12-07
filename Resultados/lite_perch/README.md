@@ -28,14 +28,24 @@ uma restrição — o impacto de errar a parametrização é limitado.
 
 # O achado: parâmetros não medem custo
 
-| Sistema | Parâmetros | MACs | Tamanho do modelo |
-|---|---|---|---|
-| Baseline | 97.163 | 23.326.923 | 393 KB (float) |
-| Hai et al. MobileNetV2-lite | — | **5.380.000** | 78 KB |
-| **Lite-Perch** | **81.451** | **114.559.499** | 157 KB |
+| Sistema | Parâmetros | MACs | Tamanho publicado | `.tflite` int8 nosso |
+|---|---|---|---|---|
+| Baseline | 97.163 | 23.326.923 | 111 KB | 108,37 KiB |
+| Hai et al. MobileNetV2-lite | — | **5.380.000** | **78 KB** | — |
+| **Lite-Perch** | **81.451** | **114.559.499** | **157 KB** | **146,80 KiB** |
 
-O Lite-Perch tem **16% menos parâmetros que o baseline, mas 4,9× mais MACs.**
-E **21× mais MACs que a solução de ranking #1.**
+Separar as duas colunas resolve uma ambiguidade que estava aqui antes: os 157 KB
+são o valor **oficial da submissão de Guimarães & Falk**, não uma medição nossa.
+Em float, para referência, o baseline tem 393.237 B e o Lite-Perch 337.106 B.
+
+**Os 146,80 KiB que exportamos ficam a 4,5% dos 157 KB publicados por eles.**
+Isso é uma segunda validação independente da réplica da arquitetura, somada à
+contagem exata de 81.451 parâmetros — e numa dimensão diferente, porque o
+tamanho do `.tflite` depende do grafo inteiro, não só do número de pesos.
+
+O Lite-Perch tem **16% menos parâmetros que o baseline, mas 4,9× mais MACs** e um
+artefato implantado **35% maior** (146,80 contra 108,37 KiB). E **21× mais MACs
+que a solução de ranking #1**, que ainda por cima cabe em metade do arquivo.
 
 A causa está na arquitetura: o baseline reduz agressivamente a resolução
 (MaxPool de 2 e depois de 4), então suas convoluções profundas rodam sobre mapas

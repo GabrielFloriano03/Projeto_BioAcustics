@@ -1,0 +1,5 @@
+393237  output/03_models/pytorch/Baseline.pth
+110968  output/03_models/pytorch/Baseline.tflite
+337106  output/03_models/pytorch/LitePerch.pth
+150328  output/03_models/pytorch/LitePerch.tflite
+234  output/03_models/pytorch/label_dict.yaml

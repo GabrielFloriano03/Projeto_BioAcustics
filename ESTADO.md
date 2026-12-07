@@ -1,4 +1,4 @@
-# Estado do projeto — 01/12/2026
+# Estado do projeto — 01/12/2026 (PCEN atualizado em 07/12/2026)
 
 Resumo para retomar o trabalho ou continuar a conversa em outro contexto.
 Substitui o `RETOMAR.md`, que é de 19/11 e está desatualizado.
@@ -85,22 +85,50 @@ Limiar de significância medido: **1,36 pp** (2 desvios).
 
 1. **A arquitetura rende +5,22 pp sem professor nenhum.** Os autores atribuem
    +3,2 pp a ela, sempre com destilação.
-2. **O PCEN sozinho não ajuda** (+0,55 pp, dentro do ruído), contra os +5,2 pp
-   que eles reportam.
-3. **Sobre a arquitetura, o PCEN atrapalha** (−3,58 pp). Os dois atacam o mesmo
-   problema.
+2. ~~O PCEN sozinho não ajuda (+0,55 pp).~~ Era o defeito: corrigido, rende
+   **+4,07 pp** (ver a atualização abaixo e a seção 6).
+3. ~~Sobre a arquitetura, o PCEN atrapalha (−3,58 pp).~~ Era o defeito:
+   corrigido, acrescenta **+2,31 pp** sobre a arquitetura.
 
-**Consequência prática:** o PCEN era o único componente que impedia a
+> **Atualização 07/12/2026:** a conferência do PCEN (seção 6) mostrou que a
+> nossa implementação apaga em média 40% de cada sonograma. S1 e S3 mediram essa
+> versão defeituosa, então as conclusões 2 e 3 e a "consequência prática" abaixo
+> não se sustentam. A conclusão 1 (S2 vs S0b) não usa PCEN e continua válida.
+>
+> **Com o PCEN corrigido** (6 execuções por variante, duas escalas de entrada,
+> que não diferem entre si; detalhes em `Resultados/fiel/RESULTADO_FINAL.md`):
+>
+> | Variante | Acurácia | Δ |
+> |---|---|---|
+> | PCEN + arq. baseline | 0,6521 | **+4,07 pp** vs controle (t = 7,8) |
+> | PCEN + arq. Lite-Perch | **0,6867** | **+7,53 pp** vs controle; +2,31 pp vs S2 (t = 3,2) |
+>
+> Conclusões que valem agora: (1) a arquitetura rende +5,22 pp sem professor;
+> (2) o PCEN rende +4,07 pp sem professor; (3) as duas somam em parte (+7,53 pp,
+> abaixo dos +9,29 pp da soma) e a melhor configuração sem professor é a com as
+> duas, 0,687. Portar o PCEN para o firmware vale a pena.
+
+~~**Consequência prática:** o PCEN era o único componente que impedia a
 implantação — exige reimplementação em ponto fixo no firmware, e é por isso que
 a submissão deles aparece sem RAM e sem tempo na tabela oficial. Nossos dados
-dizem que portá-lo é desnecessário: sem ele o modelo é mais preciso e usa o
-log-mel que já existe no firmware.
+dizem que portá-lo é desnecessário.~~ O fato sobre a implantação continua
+verdadeiro; o que caiu é a conclusão de que portá-lo seria desnecessário.
 
 ### 4.4 Achado lateral
 
-O Lite-Perch tem **16% menos parâmetros que o baseline e 4,9× mais MACs**
-(114,56 M contra 23,33 M), e 21× mais que o ranking #1. Contagem de parâmetros
-é proxy enganoso de custo num microcontrolador.
+Contagem de parâmetros é proxy enganoso de custo num microcontrolador — e aqui
+engana nas duas direções ao mesmo tempo.
+
+| Indicador | Baseline | Lite-Perch | |
+|---|---|---|---|
+| Parâmetros | 97.163 | 81.451 | −16% |
+| `.tflite` int8 | 108,37 KiB | 146,80 KiB | **+35%** |
+| MACs | 23.326.923 | 114.559.499 | **+391%** |
+
+O Lite-Perch tem 16% menos parâmetros, mas o artefato implantado é **35% maior**
+e custa **4,9× mais operações** (21× mais que o ranking #1). Como "TFLite model
+file size" é um dos quatro indicadores oficiais, **o Lite-Perch perde do baseline
+nesse critério** — dos indicadores que medimos, ele só ganha em acurácia.
 
 ---
 
@@ -123,27 +151,57 @@ errada, mas verificá-la custou um treino.
 
 ---
 
-## 6. A vulnerabilidade conhecida
-
-**O frontend PCEN não foi validado contra nada.**
+## 6. O PCEN: conferido em 07/12/2026, com defeito — corrigido
 
 | Componente | Validado contra |
 |---|---|
 | Baseline | MACs exatos, tamanhos, acurácia a 1,45σ |
 | Arquitetura Lite-Perch | contagem de 81.451 parâmetros exata |
-| **PCEN** | **nada** |
+| **PCEN** | **conferência visual: suprime o fundo, mas apaga o começo dos clipes** |
 
 Nunca reproduzimos nenhum número de acurácia deles — é impossível, porque toda
 linha de 1 a 5 da tabela deles inclui o professor, que cortamos do escopo.
 
-Então o achado de maior impacto ("o PCEN atrapalha") **repousa sobre uma
-implementação sem referência de conferência**. Se o PCEN estiver sutilmente
-errado, o achado cai.
+**O que a conferência mostrou.** Mesmo clipe com log-mel e com o PCEN exatamente
+como o treino viu (`FeatureHandlerPCEN.extract` sobre o int16 do framework):
+figura em `Apresentacao/img/filtro_coruja.png`, gerada por
+`scripts/gerar_figuras_biologia.py`.
 
-**Verificação pendente, ~15 min:** gerar o mesmo clipe de áudio com log-mel e
-com PCEN lado a lado. Se a implementação estiver certa, os canais mel baixos —
-hoje saturados por ruído estacionário — devem aparecer visivelmente suprimidos.
-Não valida a magnitude, valida que o componente funciona.
+- O componente funciona no essencial: o ruído estacionário dos canais mel
+  baixos some, e o canto se destaca.
+- **Defeito: o começo do clipe sai apagado**, sobretudo nas bandas agudas e
+  silenciosas. Em 110 clipes de validação (1 a cada 5), em média **40,5%** das
+  células do sonograma (mediana 42,1%, máximo 59,6%) são dominadas pelo
+  estado inicial do filtro.
+
+**Causa.** `librosa.pcen` inicializa o IIR com `lfilter_zi`, ou seja, como se a
+entrada anterior fosse constante igual a **1,0**, sem escalar pelo primeiro
+quadro. Nossas energias mel são pequenas (áudio em [−1, 1], mediana da ordem de
+1e-4 a 1e-6), então M(t,f) parte muito acima de E(t,f) e decai a 0,855 por
+quadro: até ~90 quadros (~2 s) para "acordar". A documentação do librosa supõe
+entrada na escala de inteiros (multiplicada por 2^31), onde esse estado inicial
+é desprezível.
+
+**Efeito secundário da escala.** Com a nossa escala, E/M^α fica entre ~0,06 e
+~2 (p99), muito abaixo de δ = 10. Nesse regime a compressão de potência r = 0,25
+quase não age: o PCEN vira aproximadamente linear em E/M^α, e sons fracos (o pio
+da coruja) quase somem.
+
+**O que o relatório não diz** (e por isso não sabemos qual era a versão deles):
+o estado inicial de M e a escala da entrada. Fórmula e os quatro parâmetros
+batem. Indício de que a deles não tinha o defeito: mediram +5,2 pp com o PCEN.
+
+**Correção, feita em 07/12/2026.** `feature_handler_pcen.py` ganhou duas
+variáveis de ambiente: `PCEN_INICIO=primeiro_quadro` inicializa M pelo primeiro
+quadro (`zi = lfilter_zi(...) * E[:, :1]`), e `PCEN_ESCALA=unitaria|int16`
+escolhe a escala da entrada. O padrão reproduz os treinos de 23/11. Com o
+começo corrigido, o primeiro segundo do sonograma fica tão claro quanto o resto
+(razão 1,00, contra 0,18 antes). S1 e S3 foram refeitos nas duas escalas
+(`scripts/rodar_pcen_corrigido.sh`, 12 treinos): o PCEN corrigido rende
++4,07 pp sozinho e +2,31 pp sobre a arquitetura; a escala não faz diferença.
+Dos dois detalhes não especificados, o decisivo é o estado inicial.
+
+**Como a apresentação trata isso.** Só a versão final: a lâmina 17 de `Apresentacao_Biologia.pptx` mostra o filtro corrigido (+4 sozinho, 68,7 junto da arquitetura), sem o histórico do defeito, por decisão de 07/12. Lâminas 15, 16, 20, 21 e 22 usam os números corrigidos.
 
 ---
 
@@ -218,7 +276,9 @@ wsl -d Ubuntu-24.04 -u root -- bash "/mnt/c/Users/gabri/Desktop/Pucrs/9 - Semest
 
 ## 10. O que falta
 
-- [ ] **Validar o PCEN** visualmente (seção 6) — a pendência mais importante
+- [x] **Validar o PCEN** visualmente (seção 6) — feito em 07/12: achou defeito
+- [x] Corrigir o estado inicial do PCEN e refazer S1 e S3 — feito em 07/12,
+      nas duas escalas (12 treinos)
 - [ ] Ensaiar a apresentação com cronômetro; o bloco 4 tem 7 lâminas em 7 min
 - [ ] Preencher o nome da dupla na lâmina de capa, se for em dupla
 - [ ] `git push` — há 16 commits locais não enviados
