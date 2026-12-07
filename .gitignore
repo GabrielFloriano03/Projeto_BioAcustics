@@ -42,3 +42,9 @@ Resultados/**/*.png
 
 # scripts temporarios de inspecao
 scripts/_*.sh
+
+# --- Apresentação (fica só local; o repositório guarda o código do modelo) ---
+Apresentacao/
+scripts/gerar_pptx.py
+scripts/gerar_pptx_biologia.py
+scripts/gerar_figuras_biologia.py
