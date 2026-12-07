@@ -1,2 +1,0 @@
-393237  output/03_models/pytorch/Baseline.pth
-110968  output/03_models/pytorch/Baseline.tflite

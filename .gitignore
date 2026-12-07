@@ -48,3 +48,9 @@ Apresentacao/
 scripts/gerar_pptx.py
 scripts/gerar_pptx_biologia.py
 scripts/gerar_figuras_biologia.py
+
+# --- Documentação e resultados (ficam só locais) ---
+Metodologia/
+Resultados/
+Referencias/
+ESTADO.md
