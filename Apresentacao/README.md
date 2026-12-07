@@ -1,10 +1,9 @@
 # Apresentação — 30 minutos
 
-**Arquivo para apresentar: `Apresentacao_BioDCASE_Tarefa3.pptx`** — 25 lâminas,
-16:9, com notas do apresentador em todas. Verificado abrindo no PowerPoint 16
-sem reparo.
+**Arquivo para apresentar: `Apresentacao_Biologia.pptx`** (ver a seção abaixo).
 
-Gerado por `scripts/gerar_pptx.py`. O conteúdo visual é definido no próprio
+A versão técnica anterior, `Apresentacao_BioDCASE_Tarefa3.pptx` (25 lâminas), saiu
+do repositório; continua no histórico do git e pode ser regerada. Ela é gerada por `scripts/gerar_pptx.py`. O conteúdo visual é definido no próprio
 script; as notas são lidas dos `<aside>` em `slides/*.html`, para não existirem
 duas fontes do mesmo texto. Para regerar:
 
@@ -54,7 +53,8 @@ python scripts/gerar_pptx_biologia.py
 ## Estrutura dos arquivos
 
 ```
-Apresentacao_BioDCASE_Tarefa3.pptx   o arquivo para apresentar
+Apresentacao_Biologia.pptx           o arquivo para apresentar
+ROTEIRO_Biologia.md                  falas, tempos e perguntas prováveis
 img/                                 imagens usadas nas lâminas
 deck.json                            índice: ordem, seções, tipografia
 deck.css                             estilos compartilhados

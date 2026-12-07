@@ -233,7 +233,7 @@ Dentro do nosso repositório:
 
 | Pasta | Conteúdo |
 |---|---|
-| `Apresentacao/` | **`Apresentacao_BioDCASE_Tarefa3.pptx`** — 25 lâminas com notas |
+| `Apresentacao/` | **`Apresentacao_Biologia.pptx`** — 22 lâminas com notas; roteiro em `ROTEIRO_Biologia.md` |
 | `Metodologia/` | os 10 passos + `PLANO_2_SEMANAS.md` (escopo reduzido) |
 | `Resultados/baseline/` | reprodução do baseline, 3 execuções |
 | `Resultados/fiel/` | **`RESULTADO_FINAL.md` — a tabela S** |
